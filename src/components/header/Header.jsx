@@ -1,168 +1,142 @@
-import { useState, useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { TextPlugin } from "gsap/TextPlugin";
-import Logo from "./Logo";
-import NavButton from "./NavButton";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Download, Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 
-gsap.registerPlugin(TextPlugin);
-
-const NAV_LINKS = [
-  { text: "Home", link: "/" },
-  // { text: "About", link: "/about" },
-  { text: "Projects", link: "/projects" },
-  { text: "Experience", link: "/experience" },
-  { text: "Contact", link: "/contact" },
+const links = [
+  { label: "Home", to: "/" },
+  { label: "Projects", to: "/projects" },
+  { label: "Experience", to: "/experience" },
+  { label: "Contact", to: "/contact" },
 ];
 
-function Header() {
-  const location = useLocation();
-  const headerRef = useRef(null);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+export default function Header() {
+  const { pathname } = useLocation();
+  const [openPath, setOpenPath] = useState(null);
+  const open = openPath === pathname;
+  const isCurrent = (to) =>
+    pathname === to || (to === "/projects" && pathname.startsWith("/project/"));
+  const toggleRef = useRef(null);
   const menuRef = useRef(null);
-  const line1Ref = useRef(null);
-  const line2Ref = useRef(null);
-  const line3Ref = useRef(null);
-  const linksRef = useRef([]);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 24);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [location.pathname]);
-
-  // Animate logo and desktop nav
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      
-      gsap.from(".logo", {
-        y: -50,
-        opacity: 0,
-        duration: 1,
-        ease: "power3.out",
-      });
-      gsap.from("header nav.desktop ul li", {
-        y: -20,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.2,
-        delay: 0.5,
-        ease: "power3.out",
-      });
-    }, headerRef);
-
-    return () => ctx.revert();
-  }, []);
-
-
-  // Animate mobile menu
-  useEffect(() => {
-    if (!menuRef.current) return;
-
-    if (menuOpen) {
-      gsap.to(line1Ref.current, { rotate: 45, y: 8, duration: 0.3 });
-      gsap.to(line2Ref.current, { opacity: 0, duration: 0.3 });
-      gsap.to(line3Ref.current, { rotate: -45, y: -8, duration: 0.3 });
-
-      gsap.to(menuRef.current, { x: 0, duration: 0.5, ease: "power3.out" });
-
-      linksRef.current.forEach((link, i) => {
-        gsap.fromTo(
-          link,
-          { opacity: 0, x: -20 },
-          {
-            opacity: 1,
-            x: 0,
-            duration: 0.4,
-            delay: i * 0.1,
-            ease: "power2.out",
-          }
-        );
-      });
-
-    } else {
-      gsap.to(line1Ref.current, { rotate: 0, y: 0, duration: 0.3 });
-      gsap.to(line2Ref.current, { opacity: 1, duration: 0.3 });
-      gsap.to(line3Ref.current, { rotate: 0, y: 0, duration: 0.3 });
-
-      gsap.to(menuRef.current, { x: "100%", duration: 0.5, ease: "power3.in" });
-    }
-  }, [menuOpen]);
-
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    menuRef.current?.querySelector("a")?.focus();
+    const handleKey = (event) => {
+      if (event.key === "Escape") {
+        setOpenPath(null);
+        toggleRef.current?.focus();
+      }
+      if (event.key === "Tab") {
+        const items = [
+          toggleRef.current,
+          ...menuRef.current.querySelectorAll("a"),
+        ];
+        const first = items[0];
+        const last = items.at(-1);
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const handleResize = () => {
+      if (desktop.matches) setOpenPath(null);
+    };
+    desktop.addEventListener("change", handleResize);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      desktop.removeEventListener("change", handleResize);
+      document.removeEventListener("keydown", handleKey);
+    };
+  }, [open]);
 
   return (
-    <>
-      <header
-        ref={headerRef}
-        className={`site-header fixed top-0 left-0 w-full z-50 ${scrolled ? "is-scrolled" : ""}`}
-      >
-        <div className="site-header-shell">
-          <div className="logo site-brand">
-            <Logo />
-            <div className="site-brand-copy">
-              <strong>Gururaj HR</strong>
-              <span>Software Engineer</span>
-            </div>
-          </div>
-
-          <nav className="desktop hidden md:block">
-            <span className="site-nav-caption">Portfolio index</span>
-            <ul className="site-nav-list">
-              {NAV_LINKS.map((link) => (
-                <li key={link.link}>
-                  <NavButton to={link.link}>{link.text}</NavButton>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <button
-            type="button"
-            className="site-menu-toggle md:hidden"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-            aria-expanded={menuOpen}
-          >
-            <span ref={line1Ref} />
-            <span ref={line2Ref} />
-            <span ref={line3Ref} />
-          </button>
-        </div>
-
-        {/* Mobile menu */}
+    <header className="site-header">
+      <div className="container header-inner">
+        <Link
+          to="/"
+          className="brand"
+          aria-label="Gururaj HR home"
+          onClick={() => setOpenPath(null)}
+        >
+          <span className="brand-mark" aria-hidden="true">
+            g<span>.</span>
+          </span>
+          <span>
+            gururaj<span className="brand-suffix">.hr</span>
+          </span>
+        </Link>
+        <nav className="desktop-nav" aria-label="Main navigation">
+          {links.map(({ label, to }) => (
+            <Link
+              key={to}
+              to={to}
+              aria-current={isCurrent(to) ? "page" : undefined}
+              className={`nav-link ${isCurrent(to) ? "is-active" : ""}`}
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+        <a
+          className="button button-small header-resume"
+          href="/resume_gururaj.pdf"
+          download="Gururaj_HR_Resume.pdf"
+        >
+          Résumé <Download size={15} />
+        </a>
+        <button
+          ref={toggleRef}
+          className="menu-toggle"
+          type="button"
+          aria-label={open ? "Close navigation" : "Open navigation"}
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
+          onClick={() => setOpenPath(open ? null : pathname)}
+        >
+          {open ? <X size={22} /> : <Menu size={22} />}
+        </button>
+      </div>
+      {open && (
         <nav
           ref={menuRef}
-          className="site-mobile-menu md:hidden"
-          style={{ transform: "translateX(100%)" }}
+          id="mobile-navigation"
+          className="mobile-nav"
+          aria-label="Mobile navigation"
         >
-          <p>Navigation / 05</p>
-          <ul>
-            {NAV_LINKS.map((info, idx) => (
-              <Link
-                to={info.link}
-                key={idx}
-                ref={(el) => (linksRef.current[idx] = el)}
-                onClick={() => setMenuOpen(false)}
-                className={location.pathname === info.link ? "is-active" : ""}
-              >
-                <span>{String(idx + 1).padStart(2, "0")}</span>
-                {info.text}
-              </Link>
-            ))}
-          </ul>
+          <p className="eyebrow">Take a look around</p>
+          {links.map(({ label, to }, index) => (
+            <Link
+              key={to}
+              to={to}
+              aria-current={isCurrent(to) ? "page" : undefined}
+              onClick={() => setOpenPath(null)}
+              className={isCurrent(to) ? "is-active" : ""}
+            >
+              <span className="mobile-nav-number">0{index + 1}</span>
+              {label}
+              <ArrowUpRight size={25} />
+            </Link>
+          ))}
+          <a
+            className="button button-primary"
+            href="/resume_gururaj.pdf"
+            download="Gururaj_HR_Resume.pdf"
+          >
+            Download résumé <Download size={17} />
+          </a>
+          <p className="mobile-nav-note">
+            Thoughtful interfaces. Powerful systems.
+          </p>
         </nav>
-      </header>
-
-      
-      
-    </>
+      )}
+    </header>
   );
 }
-
-export default Header;
