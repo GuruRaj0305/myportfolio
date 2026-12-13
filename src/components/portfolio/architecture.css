@@ -1,0 +1,252 @@
+.architecture {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 560 / 480;
+  justify-self: end;
+  isolation: isolate;
+  container-type: inline-size;
+  --ink: #7742ec;
+}
+.architecture[data-shape="layers"] {
+  --ink: #326fe2;
+}
+.architecture[data-shape="bloom"] {
+  --ink: #e96542;
+}
+.architecture[data-shape="globe"] {
+  --ink: #049983;
+}
+.architecture-grid,
+.architecture-orbits,
+.architecture canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.architecture-grid {
+  background-image: radial-gradient(#a397cc 0.85px, transparent 1px);
+  background-size: 17px 17px;
+  mask-image: radial-gradient(
+    ellipse at 50% 46%,
+    transparent 23%,
+    #0005 48%,
+    transparent 75%
+  );
+}
+.architecture-orbits {
+  stroke: color-mix(in srgb, var(--ink) 18%, transparent);
+  transition: stroke 0.5s;
+}
+.orbit-markers {
+  stroke: var(--ink);
+  fill: var(--ink);
+  opacity: 0.55;
+}
+.sculpture-control {
+  position: absolute;
+  inset: 12% 20% 18%;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  border-radius: 50%;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.sculpture-control:active {
+  cursor: grabbing;
+}
+.architecture[data-paused] .sculpture-control {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.architecture-node {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1.8cqw, 10px);
+  padding: clamp(8px, 2.2cqw, 13px);
+  min-width: 31%;
+  text-align: left;
+  background: #fffffffa;
+  border: 1px solid #e5e1ef;
+  border-radius: 12px;
+  box-shadow:
+    0 2px 4px #31203e05,
+    0 9px 30px #35204d0b;
+  top: 10%;
+  left: 0;
+  rotate: -5deg;
+  transition:
+    rotate 0.45s,
+    scale 0.35s,
+    border-color 0.3s,
+    box-shadow 0.35s;
+}
+.node-layers,
+.node-globe {
+  left: auto;
+  right: 0;
+  rotate: 5deg;
+}
+.node-bloom,
+.node-globe {
+  top: auto;
+  bottom: 16%;
+}
+.node-bloom {
+  rotate: 4deg;
+}
+.node-globe {
+  rotate: -4deg;
+}
+.architecture-node .node-icon {
+  width: clamp(30px, 7cqw, 38px);
+  height: clamp(30px, 7cqw, 38px);
+}
+.node-text {
+  display: grid;
+  gap: 2px;
+}
+.node-text strong {
+  font-size: clamp(0.8125rem, 2.65cqw, 0.9375rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.node-text > span {
+  color: #696178;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.architecture-node[aria-pressed="true"] {
+  rotate: 0deg;
+  border-color: var(--ink);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--ink) 9%, transparent),
+    0 12px 24px #35204d0a;
+}
+@media (hover: hover) {
+  .architecture-node:hover {
+    rotate: 0deg;
+    scale: 1.05;
+    border-color: color-mix(in srgb, var(--ink) 65%, white);
+    box-shadow: 0 10px 30px #35204d14;
+  }
+}
+.architecture-node:active {
+  scale: 0.98;
+}
+.architecture-controls {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #635c75;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+}
+#sculpture-hint {
+  min-width: 14em;
+  text-align: center;
+}
+.spin-hint svg {
+  display: inline;
+  margin-right: 5px;
+  vertical-align: -3px;
+}
+.motion-toggle {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  width: 40px;
+  color: #54476d;
+  background: radial-gradient(
+    circle,
+    #fff 50%,
+    #e6e1ee 51% 54%,
+    transparent 55%
+  );
+  border-radius: 50%;
+}
+.motion-toggle:hover {
+  color: var(--color-accent);
+}
+@media (max-width: 767px) {
+  .architecture {
+    justify-self: center;
+    max-width: 500px;
+    margin-top: 8px;
+  }
+}
+@container (width < 465px) {
+  .architecture-node {
+    top: 4%;
+    min-width: 38%;
+    rotate: -3deg;
+  }
+  .node-layers {
+    rotate: 3deg;
+  }
+  .node-bloom,
+  .node-globe {
+    top: auto;
+    bottom: 14%;
+  }
+  .node-bloom {
+    rotate: 3deg;
+  }
+  .node-text > span {
+    font-size: 0.6875rem;
+  }
+  .architecture-controls {
+    bottom: -9px;
+  }
+}
+@container (width < 375px) {
+  .architecture-node {
+    top: 1%;
+    padding: 7px 9px;
+  }
+  .node-bloom,
+  .node-globe {
+    top: auto;
+    bottom: 12%;
+  }
+  .node-text > span {
+    display: none;
+  }
+  .architecture-controls {
+    bottom: -15px;
+  }
+  .architecture-node .node-icon svg {
+    width: 18px;
+  }
+}
+@container (width < 330px) {
+  .architecture-node {
+    padding: 7px 5px;
+    min-height: 44px;
+    gap: 5px;
+  }
+  .architecture-node .node-icon {
+    width: 24px;
+    height: 26px;
+  }
+  .architecture-node:hover {
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-toggle,
+  .spin-hint {
+    display: none;
+  }
+  .sculpture-control {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+}

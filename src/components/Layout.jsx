@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useRef } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet, ScrollRestoration, useLocation } from "react-router-dom";
 import Header from "./header/Header";
 import Footer from "../pages/home/Footer";
 import { PROJECTS } from "../data";
@@ -10,7 +10,6 @@ export default function Layout() {
   const previousPath = useRef(pathname);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
     const titles = {
       "/": "Full Stack Software Engineer",
       "/projects": "Projects & Skills",
@@ -45,6 +44,7 @@ export default function Layout() {
         </Suspense>
       </main>
       <Footer />
+      <ScrollRestoration />
     </>
   );
 }

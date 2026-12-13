@@ -9,13 +9,11 @@ import "./App.css";
 import Layout from "./components/Layout";
 import Home from "./pages/home/Index";
 import NotFound from "./pages/NotFound";
+import ProjectDetail from "./pages/skillsProjects/ProjectDetail";
 
 const Contact = lazy(() => import("./pages/contact/Index"));
 const Experience = lazy(() => import("./pages/experience/Index"));
 const Projects = lazy(() => import("./pages/skillsProjects/Index"));
-const ProjectDetail = lazy(
-  () => import("./pages/skillsProjects/ProjectDetail"),
-);
 
 const router = createBrowserRouter(
   createRoutesFromElements(

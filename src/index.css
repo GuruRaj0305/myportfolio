@@ -21,9 +21,11 @@
   box-sizing: border-box;
 }
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 100px;
   scrollbar-gutter: stable;
+}
+html:has(:target) {
+  scroll-behavior: smooth;
 }
 body {
   margin: 0;
@@ -451,159 +453,6 @@ a.availability:hover {
   transform: translateY(4px);
 }
 
-/* A small, living systems diagram */
-.architecture {
-  position: relative;
-  isolation: isolate;
-  aspect-ratio: 560 / 480;
-  width: 100%;
-  max-width: 560px;
-  justify-self: end;
-}
-.architecture-grid {
-  position: absolute;
-  inset: 1%;
-  z-index: -1;
-  background-image: radial-gradient(#c9c0d4 1px, transparent 1px);
-  background-size: 20px 20px;
-  mask-image: radial-gradient(ellipse at center, #0009 15%, transparent 69%);
-}
-.architecture-label {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  top: 7%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: max-content;
-  color: #6b6377;
-  font-size: 10px;
-  font-weight: 550;
-  letter-spacing: 0.13em;
-}
-.tiny-cross {
-  font-size: 19px;
-  font-weight: 400;
-  color: #745a98;
-}
-.architecture-label svg {
-  margin-left: 10px;
-  color: #745a98;
-}
-.architecture-lines {
-  width: 100%;
-  height: 100%;
-}
-.architecture-orbit {
-  stroke: #e4deed;
-  stroke-width: 1;
-}
-.orbit-outer {
-  stroke-dasharray: 3 7;
-  opacity: 0.8;
-}
-.connection {
-  stroke: #d9ccea;
-  stroke-width: 1.25;
-}
-.connection-flow {
-  stroke: #a783e3;
-  stroke-width: 1.5;
-  stroke-dasharray: 12 600;
-  animation: connection-travel 8s linear infinite;
-}
-.flow-two {
-  animation-delay: -4s;
-}
-@keyframes connection-travel {
-  from {
-    stroke-dashoffset: 0;
-  }
-  to {
-    stroke-dashoffset: -612;
-  }
-}
-.architecture-center {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  place-items: center;
-  width: 82px;
-  height: 82px;
-  transform: translate(-50%, -50%) rotate(-8deg);
-  border: 1px solid #c2a5ee;
-  border-radius: 23px;
-  background: linear-gradient(145deg, #fff, #eadefb);
-  color: #7445df;
-  box-shadow:
-    0 0 0 8px #f4effb,
-    0 0 0 9px #e6dbf5,
-    0 12px 30px #7553ae16,
-    inset 0 1px 3px white;
-}
-.architecture-center > svg {
-  transform: rotate(8deg);
-}
-.center-dot {
-  position: absolute;
-  right: -3px;
-  top: -3px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 3px solid #f8f4fe;
-  background: #9470d6;
-}
-.architecture-node {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 177px;
-  padding: 13px 14px;
-  border: 1px solid #e6e0ed;
-  border-radius: 9px;
-  background: #fffffff5;
-  box-shadow:
-    0 4px 10px #31203e04,
-    0 12px 30px #35204d04;
-}
-.architecture-node > div:last-child {
-  display: grid;
-  gap: 3px;
-}
-.architecture-node strong {
-  font-size: 0.8125rem;
-  font-weight: 550;
-  line-height: 1.4;
-}
-.architecture-node > div > span {
-  color: #6b6375;
-  font-size: 0.6875rem;
-  white-space: nowrap;
-}
-.node-frontend {
-  left: 6%;
-  top: 23%;
-  transform: rotate(-5deg);
-}
-.node-backend {
-  right: 3%;
-  top: 23%;
-  transform: rotate(4deg);
-}
-.node-ai {
-  left: 6%;
-  bottom: 22%;
-  transform: rotate(3deg);
-}
-.node-cloud {
-  right: 3%;
-  bottom: 22%;
-  transform: rotate(-4deg);
-}
 .node-icon,
 .capability-icon {
   display: inline-flex;
@@ -630,61 +479,6 @@ a.availability:hover {
   background: #e8f4ee;
   color: #387159;
 }
-.architecture-database {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  position: absolute;
-  bottom: 12%;
-  left: 50%;
-  transform: translateX(-50%);
-  color: #6e617b;
-  font-size: 10px;
-  white-space: nowrap;
-}
-.architecture-status {
-  position: absolute;
-  bottom: 1%;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 12px;
-  border: 1px solid #e9e5ef;
-  border-radius: 6px;
-  color: #6b6374;
-  background: #ffffffe0;
-  font-size: 10px;
-  white-space: nowrap;
-}
-.architecture-status .status-dot {
-  width: 5px;
-  height: 5px;
-}
-.status-bars {
-  display: flex;
-  gap: 2px;
-  align-items: end;
-  margin-left: 20px;
-  height: 10px;
-}
-.status-bars i {
-  display: block;
-  width: 2px;
-  background: #c2b1d6;
-  height: 4px;
-}
-.status-bars i:nth-child(2) {
-  height: 6px;
-}
-.status-bars i:nth-child(3) {
-  height: 8px;
-}
-.status-bars i:nth-child(4) {
-  height: 10px;
-}
-
 /* Quiet technology wordmarks */
 .tech-strip {
   border-block: 1px solid var(--color-border);
@@ -1443,7 +1237,7 @@ a.availability:hover {
   border: 1px solid #e9e1f4;
   border-radius: 11px;
   background: #f6f2fc;
-  overflow: hidden;
+  overflow: clip;
 }
 .cta-copy {
   position: relative;
@@ -2296,25 +2090,6 @@ a.availability:hover {
   gap: 12px;
 }
 
-@media (min-width: 1100px) {
-  .hero-copy {
-    animation: gentle-entrance 0.65s ease-out both;
-  }
-  .architecture {
-    animation: gentle-entrance 0.9s ease-out both;
-  }
-}
-@keyframes gentle-entrance {
-  from {
-    opacity: 0.3;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @media (max-width: 1199px) {
   .container {
     width: calc(100% - 72px);
@@ -2326,29 +2101,6 @@ a.availability:hover {
   }
   .hero-copy h1 {
     font-size: clamp(2.5rem, 4.45vw, 3.5rem);
-  }
-  .architecture-node {
-    min-width: 151px;
-    gap: 7px;
-    padding: 10px;
-  }
-  .architecture-node .node-icon {
-    width: 31px;
-    height: 31px;
-  }
-  .architecture-node strong {
-    font-size: 12px;
-  }
-  .architecture-node > div > span {
-    font-size: 9px;
-  }
-  .architecture-center {
-    width: 67px;
-    height: 67px;
-    border-radius: 19px;
-  }
-  .architecture-center > svg {
-    width: 32px;
   }
   .hero-stats {
     gap: 35px;
@@ -2476,58 +2228,6 @@ a.availability:hover {
   .hero-footnote {
     font-size: 0.8125rem;
     gap: 7px;
-  }
-  .architecture-node {
-    min-width: 132px;
-    padding: 9px 8px;
-    gap: 7px;
-  }
-  .architecture-node .node-icon {
-    width: 25px;
-    height: 28px;
-  }
-  .architecture-node .node-icon svg {
-    width: 17px;
-  }
-  .architecture-node strong {
-    font-size: 10px;
-  }
-  .architecture-node > div > span {
-    font-size: 8px;
-  }
-  .node-frontend,
-  .node-ai {
-    left: 0;
-  }
-  .node-backend,
-  .node-cloud {
-    right: 0;
-  }
-  .architecture-label {
-    font-size: 8px;
-    gap: 5px;
-  }
-  .architecture-status {
-    bottom: -2%;
-    font-size: 8px;
-    gap: 8px;
-  }
-  .architecture-center {
-    width: 58px;
-    height: 58px;
-    border-radius: 16px;
-    box-shadow:
-      0 0 0 6px #f4effb,
-      0 0 0 7px #e6dbf5;
-  }
-  .architecture-center > svg {
-    width: 27px;
-  }
-  .architecture-database {
-    font-size: 8px;
-  }
-  .status-bars {
-    margin-left: 8px;
   }
   .hero-bottom {
     padding-block: 24px 28px;
@@ -2775,6 +2475,9 @@ a.availability:hover {
 }
 
 @media (max-width: 767px) {
+  html {
+    scrollbar-gutter: auto;
+  }
   .container {
     width: calc(100% - 40px);
   }
@@ -2883,6 +2586,7 @@ a.availability:hover {
   .hero-actions {
     margin-top: 25px;
     gap: 10px;
+    flex-wrap: wrap;
   }
   .hero-actions .button {
     font-size: 0.875rem;
@@ -2896,57 +2600,6 @@ a.availability:hover {
   }
   .hero-section {
     background: radial-gradient(ellipse at 70% 63%, #f7f3ff, transparent 50%);
-  }
-  .architecture {
-    max-width: 500px;
-    justify-self: center;
-    margin-top: 8px;
-  }
-  .architecture-label {
-    font-size: 9px;
-    top: 5%;
-  }
-  .architecture-node {
-    padding: 11px;
-    min-width: 162px;
-    gap: 8px;
-  }
-  .architecture-node .node-icon {
-    width: 32px;
-    height: 32px;
-  }
-  .architecture-node .node-icon svg {
-    width: 20px;
-  }
-  .architecture-node strong {
-    font-size: 12px;
-  }
-  .architecture-node > div > span {
-    font-size: 9px;
-  }
-  .node-frontend,
-  .node-ai {
-    left: 4%;
-  }
-  .node-backend,
-  .node-cloud {
-    right: 3%;
-  }
-  .architecture-center {
-    width: 70px;
-    height: 70px;
-    border-radius: 19px;
-  }
-  .architecture-center > svg {
-    width: 33px;
-  }
-  .architecture-database {
-    font-size: 9px;
-    bottom: 11%;
-  }
-  .architecture-status {
-    bottom: 0;
-    font-size: 9px;
   }
   .hero-bottom {
     padding-block: 26px;
@@ -3416,65 +3069,11 @@ a.availability:hover {
     font-size: 1rem;
   }
   .hero-actions .button {
-    padding-inline: 16px;
+    padding-inline: clamp(9px, 10vw - 27px, 16px);
     gap: 10px;
   }
   .hero-footnote {
     font-size: 0.8125rem;
-  }
-  .architecture {
-    width: 100%;
-    margin-top: 3px;
-  }
-  .architecture-node {
-    min-width: 143px;
-    padding: 9px;
-    gap: 7px;
-  }
-  .architecture-node .node-icon {
-    width: 28px;
-    height: 30px;
-  }
-  .architecture-node .node-icon svg {
-    width: 17px;
-  }
-  .architecture-node strong {
-    font-size: 10px;
-  }
-  .architecture-node > div > span {
-    font-size: 8px;
-  }
-  .node-frontend,
-  .node-ai {
-    left: 1%;
-  }
-  .node-backend,
-  .node-cloud {
-    right: 1%;
-  }
-  .architecture-center {
-    width: 59px;
-    height: 59px;
-    border-radius: 16px;
-  }
-  .architecture-center > svg {
-    width: 28px;
-  }
-  .architecture-label {
-    top: 5%;
-    font-size: 8px;
-    gap: 5px;
-  }
-  .architecture-label > svg {
-    margin-left: 0;
-  }
-  .architecture-database {
-    font-size: 8px;
-  }
-  .architecture-status {
-    font-size: 8px;
-    gap: 8px;
-    padding: 7px 10px;
   }
   .hero-stat > strong {
     font-size: 1.5625rem;
@@ -3643,29 +3242,11 @@ a.availability:hover {
   }
   .hero-actions .button {
     font-size: 0.8125rem;
-    padding-inline: 12px;
-    gap: 8px;
+    padding-inline: 8px;
+    gap: 6px;
   }
   .hero-footnote {
     font-size: 0.8125rem;
-  }
-  .architecture-node {
-    min-width: 126px;
-    padding: 8px;
-    gap: 6px;
-  }
-  .architecture-node .node-icon {
-    width: 24px;
-  }
-  .architecture-node strong {
-    font-size: 9px;
-  }
-  .architecture-node > div > span {
-    font-size: 7px;
-  }
-  .architecture-center {
-    width: 52px;
-    height: 52px;
   }
   .hero-stats {
     gap: 9px;

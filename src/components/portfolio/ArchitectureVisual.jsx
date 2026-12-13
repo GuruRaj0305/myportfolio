@@ -1,109 +1,155 @@
+import { useEffect, useRef, useState } from "react";
 import {
-  ArrowUpRight,
   Atom,
-  Braces,
   Cloud,
-  Database,
   Layers3,
+  MoveHorizontal,
+  Pause,
+  Play,
   Sparkles,
 } from "lucide-react";
+import { createStrandScene } from "./strandScene";
+import "./architecture.css";
+
+const layers = [
+  {
+    name: "Frontend",
+    tools: "React · TypeScript",
+    shape: "atom",
+    icon: Atom,
+    color: "violet",
+  },
+  {
+    name: "Backend",
+    tools: "Node.js · FastAPI",
+    shape: "layers",
+    icon: Layers3,
+    color: "blue",
+  },
+  {
+    name: "AI integration",
+    tools: "Claude · Tool-calling",
+    shape: "bloom",
+    icon: Sparkles,
+    color: "peach",
+  },
+  {
+    name: "Cloud & scale",
+    tools: "Docker · AWS",
+    shape: "globe",
+    icon: Cloud,
+    color: "mint",
+  },
+];
 
 export default function ArchitectureVisual() {
+  const canvas = useRef(null);
+  const control = useRef(null);
+  const scene = useRef(null);
+  const [active, setActive] = useState(null);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    scene.current = createStrandScene(
+      canvas.current,
+      control.current,
+      (step) => {
+        setActive(layers[step] ?? null);
+        return step < layers.length;
+      },
+    );
+    return () => scene.current?.destroy();
+  }, []);
+
+  useEffect(() => scene.current?.select(active?.shape || "braid"), [active]);
+  useEffect(() => scene.current?.pause(paused), [paused]);
+
   return (
     <div
       className="architecture"
-      role="img"
-      aria-label="Connected software architecture: React interfaces, Node.js and FastAPI services, AI integrations, and AWS cloud infrastructure."
+      data-shape={active?.shape}
+      data-paused={paused || undefined}
+      role="group"
+      aria-label="Explore my technology stack"
+      onFocusCapture={() => scene.current?.stopTour()}
+      onPointerDownCapture={() => scene.current?.stopTour()}
     >
       <div className="architecture-grid" />
-      <div className="architecture-label">
-        <span className="tiny-cross">+</span> FROM IDEA TO PRODUCTION{" "}
-        <ArrowUpRight size={13} />
-      </div>
       <svg
-        className="architecture-lines"
+        className="architecture-orbits"
         viewBox="0 0 560 480"
         fill="none"
         aria-hidden="true"
       >
-        <circle
-          className="architecture-orbit orbit-outer"
-          cx="280"
-          cy="240"
-          r="177"
-        />
-        <circle className="architecture-orbit" cx="280" cy="240" r="111" />
-        <path
-          className="connection"
-          d="M280 240H147Q132 240 132 225V147M280 240H415Q430 240 430 225V147M280 240H147Q132 240 132 255V335M280 240H415Q430 240 430 255V335"
-        />
-        <path
-          className="connection-flow"
-          d="M132 147V225Q132 240 147 240H280H415Q430 240 430 255V335"
-        />
-        <path
-          className="connection-flow flow-two"
-          d="M430 147V225Q430 240 415 240H280H147Q132 240 132 255V335"
-        />
-        <circle cx="280" cy="129" r="3" fill="#c7b6ed" />
-        <circle cx="280" cy="351" r="3" fill="#c7b6ed" />
-        <path
-          d="M90 240h8m-4-4v8M462 240h8m-4-4v8M276 63h8m-4-4v8M276 417h8m-4-4v8"
-          stroke="#c7c2d1"
-        />
+        <g transform="translate(280 225)">
+          <circle r="195" strokeDasharray="2 7" />
+          <circle r="178" />
+          <ellipse rx="261" ry="95" transform="rotate(-21)" />
+          <ellipse rx="261" ry="95" transform="rotate(21)" />
+          <g className="orbit-markers">
+            <path d="M-205 0h20m-10-10v20 M185 0h20m-10-10v20" />
+            <circle cx="0" cy="-178" r="3" />
+            <circle cx="0" cy="178" r="3" />
+            <circle cx="-244" cy="15" r="2" />
+            <circle cx="244" cy="-15" r="2" />
+          </g>
+        </g>
       </svg>
-      <div className="architecture-center">
-        <Braces size={38} strokeWidth={1.6} />
-        <span className="center-dot" />
-      </div>
-      <div className="architecture-node node-frontend">
-        <div className="node-icon violet">
-          <Atom size={22} />
-        </div>
-        <div>
-          <strong>Frontend</strong>
-          <span>React · TypeScript</span>
-        </div>
-      </div>
-      <div className="architecture-node node-backend">
-        <div className="node-icon blue">
-          <Layers3 size={21} />
-        </div>
-        <div>
-          <strong>Backend</strong>
-          <span>Node.js · FastAPI</span>
-        </div>
-      </div>
-      <div className="architecture-node node-ai">
-        <div className="node-icon peach">
-          <Sparkles size={21} />
-        </div>
-        <div>
-          <strong>AI integration</strong>
-          <span>Claude · Tool-calling</span>
-        </div>
-      </div>
-      <div className="architecture-node node-cloud">
-        <div className="node-icon mint">
-          <Cloud size={22} />
-        </div>
-        <div>
-          <strong>Cloud & scale</strong>
-          <span>Docker · AWS</span>
-        </div>
-      </div>
-      <div className="architecture-database">
-        <Database size={14} />
-        <span>Built to work together.</span>
-      </div>
-      <div className="architecture-status">
-        <span className="status-dot" /> Engineered for the real world{" "}
-        <span className="status-bars">
-          <i />
-          <i />
-          <i />
-          <i />
+      <canvas ref={canvas} aria-hidden="true" />
+      <button
+        type="button"
+        ref={control}
+        className="sculpture-control"
+        aria-label="Show next shape"
+        aria-describedby="sculpture-hint"
+        onClick={(event) => {
+          if (!event.defaultPrevented)
+            setActive(layers[layers.indexOf(active) + 1] ?? null);
+        }}
+      />
+      {layers.map((layer) => {
+        const Icon = layer.icon;
+        return (
+          <button
+            type="button"
+            key={layer.shape}
+            className={`architecture-node node-${layer.shape}`}
+            aria-label={`${layer.name}, ${layer.tools}`}
+            aria-pressed={layer === active}
+            onClick={() => setActive(layer === active ? null : layer)}
+          >
+            <span className={`node-icon ${layer.color}`}>
+              <Icon size={21} />
+            </span>
+            <span className="node-text">
+              <strong>{layer.name}</strong>
+              <span>{layer.tools}</span>
+            </span>
+          </button>
+        );
+      })}
+      <div className="architecture-controls">
+        <span id="sculpture-hint">
+          <span className="spin-hint">
+            {paused ? (
+              "Paused"
+            ) : (
+              <>
+                <MoveHorizontal size={16} /> Drag to spin
+              </>
+            )}{" "}
+            ·{" "}
+          </span>
+          Pick a layer
         </span>
+        <button
+          type="button"
+          className="motion-toggle"
+          onClick={() => setPaused(!paused)}
+          aria-label={paused ? "Play animation" : "Pause animation"}
+        >
+          {paused ? <Play size={14} /> : <Pause size={14} />}
+        </button>
       </div>
     </div>
   );

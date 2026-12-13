@@ -74,9 +74,14 @@ export default function Home() {
                 Hey, I’m Gururaj <span className="hello-wave">✳</span>
               </p>
               <h1>
-                Thoughtful interfaces.
-                <br />
-                Powerful <span className="hero-accent">systems.</span>
+                <span className="headline-line">
+                  <span>Thoughtful interfaces.</span>
+                </span>{" "}
+                <span className="headline-line">
+                  <span>
+                    Powerful <span className="hero-accent">systems.</span>
+                  </span>
+                </span>
               </h1>
               <p className="hero-description">
                 Full stack engineer turning complex problems into simple,

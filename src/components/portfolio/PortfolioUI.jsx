@@ -15,7 +15,8 @@ import {
   Sparkles,
   Workflow,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
+import { animatePreview } from "./animatePreview";
 import { projectMeta } from "./projectMeta";
 
 export function SectionHeading({
@@ -67,6 +68,7 @@ export function ProjectVisual({ type, large = false }) {
   return (
     <div
       className={`project-visual visual-${type} ${large ? "visual-large" : ""}`}
+      ref={animatePreview}
       aria-hidden="true"
     >
       <div className="visual-dot-grid" />
@@ -225,7 +227,11 @@ export function ProjectVisual({ type, large = false }) {
 export function ProjectCard({ project }) {
   const meta = projectMeta[project.slug];
   return (
-    <Link to={`/project/${project.slug}`} className="work-card">
+    <NavLink
+      to={`/project/${project.slug}`}
+      className="work-card"
+      viewTransition
+    >
       <ProjectVisual type={meta.type} />
       <div className="work-card-body">
         <div className="work-card-meta">
@@ -245,7 +251,7 @@ export function ProjectCard({ project }) {
           </span>
         </div>
       </div>
-    </Link>
+    </NavLink>
   );
 }
 

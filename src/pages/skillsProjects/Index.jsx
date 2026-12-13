@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { ArrowUpRight, Search, X } from "lucide-react";
 import { PROJECTS, SKILLS } from "../../data";
 import {
@@ -39,8 +39,23 @@ const skillGroups = [
 ];
 
 export default function SkillsAndProject() {
-  const [filter, setFilter] = useState("All projects");
-  const [query, setQuery] = useState("");
+  // Back should land on the same card that expanded into the project.
+  const [params, setParams] = useSearchParams();
+  const filter =
+    filters.find((item) => item === params.get("category")) ?? filters[0];
+  const query = params.get("q") ?? "";
+  function updateResults(category, search) {
+    const next = new URLSearchParams(params);
+    if (category === filters[0]) next.delete("category");
+    else next.set("category", category);
+    if (search) next.set("q", search);
+    else next.delete("q");
+    setParams(next, {
+      replace: true,
+      preventScrollReset: true,
+      flushSync: true,
+    });
+  }
   const projects = Object.values(PROJECTS).filter(
     (project) =>
       (filter === "All projects" ||
@@ -76,7 +91,7 @@ export default function SkillsAndProject() {
                 key={item}
                 aria-pressed={filter === item}
                 className={filter === item ? "is-active" : ""}
-                onClick={() => setFilter(item)}
+                onClick={() => updateResults(item, query)}
               >
                 {item}
                 {item === "All projects" && (
@@ -92,13 +107,13 @@ export default function SkillsAndProject() {
               aria-label="Search projects or technologies"
               placeholder="Find a project or technology…"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => updateResults(filter, event.target.value)}
             />
             {query && (
               <button
                 type="button"
                 aria-label="Clear search"
-                onClick={() => setQuery("")}
+                onClick={() => updateResults(filter, "")}
               >
                 <X size={15} />
               </button>
@@ -124,10 +139,7 @@ export default function SkillsAndProject() {
             <button
               type="button"
               className="button"
-              onClick={() => {
-                setFilter("All projects");
-                setQuery("");
-              }}
+              onClick={() => updateResults(filters[0], "")}
             >
               Reset filters <ArrowUpRight size={17} />
             </button>
