@@ -1,61 +1,47 @@
-import { useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { HOME } from "../../data";
 
-gsap.registerPlugin(ScrollTrigger);
-
-const Footer = () => {
-  const footerRef = useRef(null);
-  const innerRef  = useRef(null);
-
-  useGSAP(() => {
-    const el = innerRef.current;
-    if (!el) return;
-
-    gsap.from(el, {
-      y: 30, opacity: 0, duration: 0.8, ease: "power3.out",
-      scrollTrigger: { trigger: footerRef.current, start: "top 92%" },
-    });
-  }, []);
-
+export default function Footer() {
   return (
-    <footer ref={footerRef} className="pb-12 px-8 md:px-20 text-white">
-      <div className="fluid-container" ref={innerRef}>
-        {/* Divider */}
-        <div className="footer-divider mb-10" />
-
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          {/* Brand */}
-          <div className="text-center md:text-left">
-            <p className="text-lg font-bold text-white tracking-tight">{HOME.footer.brand}</p>
-            <p className="text-gray-500 text-sm mt-1">{HOME.footer.tagline}</p>
+    <footer className="site-footer">
+      <div className="container">
+        <div className="footer-top">
+          <div>
+            <Link to="/" className="brand">
+              <span className="brand-mark" aria-hidden="true">
+                g<span>.</span>
+              </span>
+              <span>
+                gururaj<span className="brand-suffix">.hr</span>
+              </span>
+            </Link>
+            <p>Thoughtful interfaces. Powerful systems.</p>
           </div>
-
-          {/* Social links */}
-          <div className="flex items-center gap-8">
-            {HOME.social.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                target={link.href.startsWith("http") ? "_blank" : undefined}
-                rel="noopener noreferrer"
-                className="footer-link"
-              >
-                {link.label}
-              </a>
-            ))}
+          <div className="footer-socials">
+            {HOME.social
+              .filter((link) => link.label !== "Website")
+              .map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target={link.href.startsWith("http") ? "_blank" : undefined}
+                  rel={link.href.startsWith("http") ? "noreferrer" : undefined}
+                >
+                  {link.label}
+                  <ArrowUpRight size={14} />
+                </a>
+              ))}
           </div>
         </div>
-
-        {/* Copyright */}
-        <p className="text-center text-gray-600 text-xs mt-8 font-mono">
-          &copy; {new Date().getFullYear()} {HOME.footer.copyrightName} &nbsp;&middot;&nbsp; {HOME.footer.builtWith}
-        </p>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} Gururaj HR</span>
+          <span>Designed with intention. Built with React.</span>
+          <a href="#main-content">
+            Back to top <ArrowUpRight size={14} />
+          </a>
+        </div>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}
